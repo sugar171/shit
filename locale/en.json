@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "title": "Prompt model router",
+    "description": "Reads the prompt you actually typed and recommends the model and reasoning effort it needs: a 图文需求 gets a model that can see, a 推理需求 gets a higher effort, and a bare greeting stops thinking for a long time. Recommend-only by default; you decide whether it ever switches by itself.",
+    "detail": "docs/DETAIL.md"
+  },
+  "options": {
+    "title": "Prompt routing",
+    "off": "Off",
+    "recommend": "Recommend",
+    "auto": "Automatic",
+    "modeHint": "Off never runs. Recommend shows the suggestion and waits for you. Automatic applies it before the turn starts.",
+    "apply": "Use this",
+    "dismiss": "Not now",
+    "applied": "Switched to the recommended model.",
+    "failed": "Could not switch the model.",
+    "unavailable": "No model in this deployment can satisfy this prompt.",
+    "needLabel": "Detected need",
+    "target": "Recommended"
+  },
+  "need": {
+    "image": "图文需求 — this prompt has an image",
+    "reasoning": "推理需求 — this prompt asks for derivation or diagnosis",
+    "light": "Greeting — no task to reason about",
+    "long-context": "Long prompt — larger context needed",
+    "routine": "Ordinary task — keep the current model"
+  },
+  "reason": {
+    "image-needs-vision": "The current model has no image recognition capability, so it cannot read the image in this prompt.",
+    "image-already-vision": "The current model can already read images.",
+    "image-no-vision-route": "No registered model has image recognition capability.",
+    "reasoning-raised": "The reasoning effort was raised for this prompt.",
+    "reasoning-already-high": "The reasoning effort is already at its highest level.",
+    "reasoning-no-efforts": "This model advertises no selectable reasoning levels.",
+    "reasoning-single-level": "This model advertises only one reasoning level, so the effort cannot be raised further.",
+    "light-lowered": "Lowered the reasoning effort so a greeting does not think for a long time.",
+    "light-already-low": "The reasoning effort is already at its lowest level.",
+    "light-no-efforts": "This model advertises no selectable reasoning levels.",
+    "light-single-level": "This model advertises only one reasoning level, so a greeting cannot think less.",
+    "long-context-larger": "This prompt alone needs a larger context window.",
+    "long-context-fits": "The current model already fits this prompt.",
+    "routine-keep": "No capability gap detected; the current model stays.",
+    "better-fit-for-task": "This model is declared better suited to this kind of work.",
+    "no-candidates": "No registered model fits this prompt.",
+    "effort-lowered-for-task": "Lowered the reasoning effort to what this kind of work actually uses.",
+    "effort-already-suited": "The reasoning effort already matches what this kind of work uses.",
+    "effort-respects-manual": "You set this reasoning level by hand, so it stays as you left it.",
+    "provider-unavailable": "This provider is rate-limited or out of quota, so the prompt moved to a working model.",
+    "user-selected": "Switched to the model you selected."
+  },
+  "failoverTitle": "That model failed. Choose another:",
+  "unverified": "(unverified)"
+}

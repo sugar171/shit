@@ -1,0 +1,12 @@
+﻿# This bundle's patch layer: it inserts one plugin row.
+# The row id and name are unique to this package; the config below is the
+# default and can be overridden from the profile's own patch layer.
+- insert:
+    - id: prompt-model-router
+      name: 'dsh-prompt-model-router'
+      config:
+        # off: never runs · recommend: suggests only · auto: applies the suggestion.
+        mode: recommend
+        # Another provider means another credential and another bill.
+        allowCrossProvider: false
+        includeSubagents: false

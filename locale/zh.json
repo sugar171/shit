@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "title": "提示词模型路由",
+    "description": "读取你真正输入的那条提示词，判断它需要哪个模型和哪档思考强度：图文需求交给能看图、有图像识别能力的模型；推理需求把思考力度调得更高；而一句「你好」不再让推理等级开到很高、空想很久。默认只推荐不自动切换，是否自动由你决定。",
+    "detail": "docs/DETAIL.md"
+  },
+  "options": {
+    "title": "提示词路由",
+    "off": "关闭",
+    "recommend": "只推荐",
+    "auto": "自动切换",
+    "modeHint": "关闭时不介入。只推荐时给出建议并等你决定。自动切换会在回合开始前直接生效。",
+    "apply": "用这个",
+    "dismiss": "暂不",
+    "applied": "已切换到推荐的模型。",
+    "failed": "切换模型失败。",
+    "unavailable": "本部署中没有能满足这条提示词的模型。",
+    "needLabel": "判定需求",
+    "target": "推荐"
+  },
+  "need": {
+    "image": "图文需求 —— 这条提示词带图",
+    "reasoning": "推理需求 —— 这条提示词要求推导或诊断",
+    "light": "寒暄 —— 没有可推理的任务",
+    "long-context": "长提示词 —— 需要更大的上下文",
+    "routine": "普通任务 —— 保持当前模型"
+  },
+  "reason": {
+    "image-needs-vision": "当前模型没有图像识别能力，读不了这条提示词里的图。",
+    "image-already-vision": "当前模型已经能读图。",
+    "image-no-vision-route": "已注册的模型里没有具备图像识别能力的。",
+    "reasoning-raised": "已为这条提示词把思考力度调高。",
+    "reasoning-already-high": "思考力度已经在最高档。",
+    "reasoning-no-efforts": "这个模型没有声明可选的思考档位。",
+    "reasoning-single-level": "这个模型只声明了一个思考档位，无法再往上调。",
+    "light-lowered": "已降低思考力度，免得一句寒暄也思考很久。",
+    "light-already-low": "思考力度已经在最低档。",
+    "light-no-efforts": "这个模型没有声明可选的思考档位。",
+    "light-single-level": "这个模型只声明了一个思考档位，寒暄无法再少想。",
+    "long-context-larger": "这条提示词本身就需要更大的上下文窗口。",
+    "long-context-fits": "当前模型的窗口已经装得下这条提示词。",
+    "routine-keep": "没有发现能力缺口，保持当前模型。",
+    "better-fit-for-task": "这个模型在部署说明里更擅长这类任务。",
+    "no-candidates": "已注册的模型里没有适合这条提示词的。",
+    "effort-lowered-for-task": "已把思考力度降到这类任务实际需要的档位。",
+    "effort-already-suited": "思考力度已经匹配这类任务需要的档位。",
+    "effort-respects-manual": "思考力度是你手动设定的，保持不动。",
+    "provider-unavailable": "当前 provider 被限流或额度用尽，已换到能用的模型。",
+    "user-selected": "已切换到你选择的模型。"
+  },
+  "failoverTitle": "当前模型调用失败，换一个：",
+  "unverified": "（未验证）"
+}
